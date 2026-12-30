@@ -29,7 +29,7 @@ Les nouvelles décisions datées vont là-bas ; ce fichier ne garde que ce qui r
 
 L'utilisateur règle 3 curseurs (Budget / Ambiance / Distance) et choisit un mode (Tonight /
 Weekend / Trip) ; Claude compose un itinéraire structuré (JSON) parmi des lieux réels, affiché sur
-une carte Mapbox et une bottom sheet (vaul). Brief d'origine : `brief.md`.
+une carte Mapbox et une bottom sheet (vaul).
 
 - L'utilisateur **s'y rend vraiment** : l'exactitude des lieux est existentielle, et chaque étape
   doit être ouvrable dans Maps.

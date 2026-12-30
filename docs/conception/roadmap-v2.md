@@ -1,7 +1,7 @@
 # Roadmap v2 — mini-specs conceptuelles des points hors scope du brief
 
 Document de conception (pas de code). Formalise les 4 points explicitement listés "hors scope pour
-l'instant" dans `brief.md` : Réservation/affiliation (Booking, Trainline), Mode Premium/Collaboratif,
+l'instant" au départ du projet : Réservation/affiliation (Booking, Trainline), Mode Premium/Collaboratif,
 SEO programmatique, Paiement. Pour chacun : données/APIs supplémentaires nécessaires, impact sur
 `types/itinerary.ts`, complexité/priorité relative.
 
@@ -32,7 +32,7 @@ d'affiliation ou une intégration API, générant potentiellement une commission
 - **Devise/localisation** : prix affichés nécessitent une devise (déduite du marché/pays, pas
   présente dans le contrat actuel).
 - **Gestion de clés API partenaires supplémentaires** : `.env.local` déjà utilisé pour
-  Anthropic/Mapbox (cf. `brief.md` contraintes), pattern à étendre avec `BOOKING_API_KEY`,
+  Anthropic/Mapbox (`.env.local`, jamais versionnées), pattern à étendre avec `BOOKING_API_KEY`,
   `TRAINLINE_API_KEY` etc., et gestion de leurs quotas/rate limits propres (distincts de
   `lib/rate-limit.ts` qui protège aujourd'hui uniquement `generate-itinerary`).
 

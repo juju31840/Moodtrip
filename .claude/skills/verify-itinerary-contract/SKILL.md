@@ -24,5 +24,5 @@ Objectif : isoler les problèmes de génération Claude (JSON malformé, coordon
    - `type` de chaque étape appartient bien à l'enum `PlaceType`
 4. Vérifier les cas d'erreur :
    - payload invalide (ex. `mode` absent) → `400 INVALID_INPUT`
-   - plus de 5 requêtes en moins d'une heure depuis la même IP → `429 RATE_LIMITED` (cf. `lib/rate-limit.ts`)
+   - plus de 3 recherches par jour depuis le même appareil, ou 6 depuis la même IP → `429 RATE_LIMITED` (cf. `lib/rate-limit.ts`)
 5. Si le JSON est malformé après les 2 tentatives internes (voir `lib/claude.ts`), la route renvoie `502 PARSE_ERROR` — dans ce cas, inspecter le prompt (`lib/prompt.ts`) plutôt que de blâmer le parsing, le structured output de Claude devrait déjà garantir un JSON conforme au schéma Zod.
