@@ -1,4 +1,4 @@
-import { z } from "zod/v4";
+import { z } from "zod";
 import type { TripMode } from "@/types/itinerary";
 
 export const tripModeSchema = z.enum(["tonight", "weekend", "trip"]);

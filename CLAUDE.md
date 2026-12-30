@@ -16,7 +16,7 @@ Les nouvelles décisions datées vont là-bas ; ce fichier ne garde que ce qui r
   place chez EAS, aucun build ni envoi sur TestFlight.
 - Mesure du retour vérifiée le 30/12 : elle fonctionne, mais aucune recherche entre le 12/11 et le
   30/12. Rien à décider avant d'avoir des testeurs.
-- Qualité : 17 tests vitest + CI GitHub (lint, types, tests) à chaque push.
+- Qualité : 18 tests vitest + CI GitHub (lint, types, tests) à chaque push.
 
 ## Prochaine action
 
