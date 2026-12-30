@@ -126,7 +126,10 @@
         }
       ],
       "@sentry/react-native",
-      "@sentry/react-native/expo"
+      "@sentry/react-native/expo",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -4,7 +4,7 @@ Règles et repères stables. L'historique daté (décisions, mesures, pièges r�
 `docs/historique/` : chercher par titre (`grep -n "^## " docs/historique/*.md`), ne pas tout relire.
 Les nouvelles décisions datées vont là-bas ; ce fichier ne garde que ce qui reste vrai.
 
-## État actuel (au 12/11/2026)
+## État actuel (au 30/12/2026)
 
 - Web en production (https://moodtrip-schuft.vercel.app) depuis le 28/08/2026, sur Next 16 / React 19.
 - **Plan C** (gratuit, perte plafonnée) : 3 recherches par appareil et par jour, 6 par IP, 30 par
@@ -12,15 +12,18 @@ Les nouvelles décisions datées vont là-bas ; ce fichier ne garde que ce qui r
   `retour_par_semaine`). Décision et chiffres : `docs/historique/2026-11-12-plan-c-et-banc-gemini.md`.
 - Modèle : Claude Haiku 4.5, ~2,5 centimes par recherche (mesuré). Gemini gratuit écarté (20
   requêtes par jour) ; son code reste sur la branche `bench-gemini`.
-- App mobile Expo SDK 57 dans `mobile/` : prête pour l'App Store, **pas encore testée sur téléphone**
-  ni envoyée sur TestFlight.
+- App mobile Expo SDK 58 dans `mobile/` : **testée sur téléphone le 30/12** (Expo Go), variables en
+  place chez EAS, aucun build ni envoi sur TestFlight.
+- Mesure du retour vérifiée le 30/12 : elle fonctionne, mais aucune recherche entre le 12/11 et le
+  30/12. Rien à décider avant d'avoir des testeurs.
 - Qualité : 17 tests vitest + CI GitHub (lint, types, tests) à chaque push.
 
 ## Prochaine action
 
-1. Tester l'app mobile sur un vrai téléphone (`cd mobile && npx expo start`, Expo Go).
-2. Trancher le copyright (Jules) contre le vendeur (Nathan), puis TestFlight avec 5 testeurs.
-3. Après 2-3 semaines : lire `retour_par_semaine` et décider freemium ou affiliation.
+1. Nathan : compte Apple Developer actif, accord pour être vendeur et pour le copyright à son nom.
+2. Premier build EAS avec lui : sur un compte individuel, seul le titulaire crée les certificats.
+3. TestFlight avec 5 testeurs, et les 6 captures d'écran de la fiche.
+4. Après 2-3 semaines de test : lire `retour_par_semaine` et décider freemium ou affiliation.
 
 ## Produit
 
@@ -98,7 +101,8 @@ surimpression `#7A2E63`. Titres Anton, texte Archivo. Détail : `docs/design/des
   pas dire que le site est cassé.
 - Routine mensuelle du socle : `scripts/routine-places.sh` (launchd, le 1er à 9 h, journal
   `~/Library/Logs/moodtrip-places.log`). Elle alerte quand le jeton Foursquare expire mais ne peut
-  pas le régénérer.
+  pas le régénérer (un mois au maximum ; l'actuel expire le 29/01/2027). Le jeton Supabase du
+  trousseau (`moodtrip-mac`, limité à ce projet) expire fin mars 2027.
 - Santé du socle (skill `check-places-db`) : si `sans_theme` dépasse 5 %, la correspondance des
   catégories est cassée.
 

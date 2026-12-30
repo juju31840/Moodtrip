@@ -60,6 +60,7 @@ echo "$(date '+%d/%m/%Y %H:%M') — routine du socle de lieux"
 
 # 1. L'accès et l'échéance du jeton.
 SORTIE=$(npm run --silent refresh:places 2>&1)
+CODE=$?
 echo "$SORTIE"
 
 JOURS=$(echo "$SORTIE" | grep -oE '\(([0-9-]+) jours\)' | grep -oE '[0-9-]+' | head -1)
@@ -73,7 +74,12 @@ if [ -n "$JOURS" ] && [ "$JOURS" -lt 8 ]; then
 fi
 
 # 2. Le rechargement, si et seulement si le catalogue expose enfin le jeu de données.
-if echo "$SORTIE" | grep -q "Aucune table exposée"; then
+# Le code de sortie d'abord : un jeton expiré ou absent n'affiche pas « Aucune table exposée »,
+# et passait donc pour un catalogue accessible (routine du 01/12/2026).
+if [ "$CODE" -ne 0 ]; then
+  echo "→ Rechargement impossible : jeton Foursquare absent ou expiré, ou catalogue injoignable."
+  osascript -e 'display notification "Rechargement des lieux impossible, voir le journal" with title "Moodtrip"' 2>/dev/null
+elif echo "$SORTIE" | grep -q "Aucune table exposée"; then
   echo "→ Rechargement impossible : le jeu OS Places n'est pas rattaché au compte."
   echo "  Rien d'alarmant — le socle en base vient du miroir public, dont la dernière"
   echo "  version (février 2025) est déjà celle qui est chargée."
